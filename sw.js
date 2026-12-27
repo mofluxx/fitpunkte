@@ -1,6 +1,6 @@
 // FitPunkte Service Worker: Offline-Start + Push-Nachrichten
-const CACHE = "fitpunkte-v1000";
-const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "firebase-config.js", "zxing.min.js", "bls.json", "zxingwasm.js", "zxing_reader.wasm"];
+const CACHE = "fitpunkte-v1100";
+const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "firebase-config.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
